@@ -1,4 +1,4 @@
-name: Build APK
+3name: Build APK
 
 on:
   workflow_dispatch:
@@ -15,9 +15,12 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Build Debug APK
+      - name: Unpack and Build Debug APK
         run: |
-          PROJECT_DIR=$(dirname "$(find . -name "settings.gradle*" | head -n 1)")
+          if [ -f "IrRemote.zip" ]; then
+            unzip -o IrRemote.zip
+          fi
+          PROJECT_DIR=$(dirname "$(find . -name "build.gradle*" | head -n 1)")
           echo "Found project in: $PROJECT_DIR"
           cd "$PROJECT_DIR"
           if [ -f "./gradlew" ]; then
